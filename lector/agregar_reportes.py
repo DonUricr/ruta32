@@ -15,8 +15,10 @@ Un reporte con un id que ya existe reemplaza al anterior (sirve para corregir).
 Los reportes de más de DIAS_HISTORIAL días se eliminan.
 """
 import json
+import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -109,7 +111,19 @@ def escribir(reportes):
     reportes.sort(key=lambda r: datetime.fromisoformat(r["hora"]), reverse=True)
     lineas = ",\n".join("  " + json.dumps({k: r[k] for k in CAMPOS if k in r}, ensure_ascii=False) for r in reportes)
     generado = datetime.now(timezone(timedelta(hours=-6))).isoformat(timespec="seconds")
-    ARCHIVO.write_text(f'{CABECERA}window.R32_ACTUALIZADO = "{generado}";\nwindow.R32_REPORTES = [\n{lineas}\n];\n', encoding="utf-8", newline="\n")
+    contenido = f'{CABECERA}window.R32_ACTUALIZADO = "{generado}";\nwindow.R32_REPORTES = [\n{lineas}\n];\n'
+    # Se escribe a un archivo temporal y se reemplaza de una vez: si otro programa tiene el archivo abierto
+    # (git, el servidor local, el antivirus), se reintenta en vez de dejarlo a medias.
+    temporal = ARCHIVO.with_suffix(".js.tmp")
+    temporal.write_text(contenido, encoding="utf-8", newline="\n")
+    for intento in range(10):
+        try:
+            os.replace(temporal, ARCHIVO)
+            return
+        except OSError:
+            if intento == 9:
+                raise
+            time.sleep(0.5)
 
 
 def main():
