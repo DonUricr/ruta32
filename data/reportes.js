@@ -6,7 +6,7 @@
 // km / kmIni+kmFin: ubicación sobre la ruta; sin ninguno = todo el Zurquí (peaje – Cruce de Río Frío)
 // sentido: "1:2" (San José → Limón) · "2:1" (Limón → San José) · "ambos" · null
 // No se guardan nombres de quienes publican: solo el contenido del reporte y el enlace a la fuente.
-window.R32_ACTUALIZADO = "2026-11-22T17:28:45-06:00";
+window.R32_ACTUALIZADO = "2026-11-22T17:35:34-06:00";
 window.R32_REPORTES = [
   {"id": "fb-4413184612268852-c1532", "hora": "2026-11-22T15:32:00-06:00", "horaAprox": false, "fuente": "usuarios", "tipo": "normal", "sentido": null, "origen": "Grupo “Ruta 32 y su Estado Original” (comentario)", "url": "https://www.facebook.com/groups/ruta32ysuestadooficial/posts/4413184612268852/", "original": "Un usuario reporta que el paso está despejado.", "simple": "Un usuario reporta que el paso está despejado. Es un reporte de usuarios, sin confirmar."},
   {"id": "fb-4403495433237770", "hora": "2026-11-16T12:33:00-06:00", "horaAprox": false, "fuente": "usuarios", "tipo": "presa", "sentido": null, "origen": "Grupo “Ruta 32 y su Estado Original”", "url": "https://www.facebook.com/groups/ruta32ysuestadooficial/posts/4403495433237770/", "original": "Un usuario que acaba de cruzar dice que el paso está libre, pero con mucha presa.", "simple": "Dos horas después de la reapertura, un usuario que acaba de cruzar el Zurquí cuenta que el paso está libre pero con mucha presa. Era de esperar después de un cierre de más de 12 horas."},
